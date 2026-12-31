@@ -75,11 +75,19 @@ h1,h2{font-family:'Playfair Display','Hind Siliguri',serif}
         <div class="field"><label for="m2">Page 02 · মিষ্টি কিছু কথা</label><textarea id="m2" maxlength="450" required placeholder="তোমার হাসি যেন সবসময় এমনই সুন্দর থাকে..."></textarea></div>
         <div class="field"><label for="m3">Page 03 · মনের কথা</label><textarea id="m3" maxlength="450" required placeholder="জীবনের প্রতিটি পথে তোমার জন্য রইল..."></textarea></div>
         <div class="field"><label for="m4">Page 04 · শেষ সারপ্রাইজের মেসেজ</label><textarea id="m4" maxlength="450" required placeholder="আজকের এই দিনটা তোমার মতোই সুন্দর হোক..."></textarea></div>
-        <div class="field"><label for="photo">শেষ পেজের ছবি · Birthday Person</label><div class="upload"><input id="photo" type="file" accept="image/jpeg,image/png,image/webp" required><small>JPG / PNG / WebP · ছবিটি লিংকের মধ্যে সংরক্ষিত হবে। ভালো ফলের জন্য পরিষ্কার ছবি ব্যবহার করো।</small><img id="preview" class="preview" alt="ছবির প্রিভিউ"></div></div>
-        <button class="primary full" id="generate" type="submit">✦ Generate Surprise Link</button>
+        <div class="field"><label for="birthdayName">Birthday person's name (ঐচ্ছিক)</label><input id="birthdayName" type="text" maxlength="40" placeholder="যেমন: Rakib" style="width:100%;background:#080817aa;color:#fff;border:1px solid #ffffff25;border-radius:14px;padding:13px 15px;min-height:48px"></div>
+        <div class="field"><label for="photo">শেষ পেজের ছবি · Birthday Person</label><div class="upload"><input id="photo" type="file" accept="image/jpeg,image/png,image/webp" required><small>JPG / PNG / WebP · ছবিটি Cloudinary-তে আপলোড হবে; উইশ লিংকে শুধু ছবির URL থাকবে।</small><img id="preview" class="preview" alt="ছবির প্রিভিউ"></div></div>
+        <div class="field"><label for="cloudName">Cloudinary Cloud Name</label><input id="cloudName" type="text" autocomplete="off" value="sc1iuc86" placeholder="যেমন: your-cloud-name" style="width:100%;background:#080817aa;color:#fff;border:1px solid #ffffff25;border-radius:14px;padding:13px 15px;min-height:48px" required><small>Cloudinary Dashboard → Product Environment → Cloud name</small></div>
+        <div class="field"><label for="uploadPreset">Unsigned Upload Preset</label><input id="uploadPreset" type="text" autocomplete="off" placeholder="যেমন: birthday_upload" style="width:100%;background:#080817aa;color:#fff;border:1px solid #ffffff25;border-radius:14px;padding:13px 15px;min-height:48px" required><small>Cloudinary Settings → Upload → Upload presets → Signing Mode: Unsigned</small></div>
+        <button class="primary full" id="generate" type="submit">✦ Upload Photo & Generate Link</button>
         <div class="status" id="status" role="status"></div>
+        <div id="generatedBox" class="hidden" style="margin-top:12px">
+          <label for="generatedLink" style="display:block;color:#ffe1e4;margin-bottom:7px">Your shorter surprise link</label>
+          <input id="generatedLink" readonly style="width:100%;background:#080817;color:#fff;border:1px solid #ffffff25;border-radius:12px;padding:12px">
+          <button class="secondary full" id="copyLink" type="button">Copy Surprise Link</button>
+        </div>
       </form>
-      <p class="fine">নোট: এটি GitHub Pages-এর মতো static hosting-এ চলে। ছবি ও মেসেজ লিংকের মধ্যেই থাকবে; তাই লিংকটি বড় হতে পারে। নিচের অ্যাডমিন PIN শুধু সাধারণভাবে পেজ লুকায়—শুধু HTML ফাইল দিয়ে প্রকৃত নিরাপত্তা নিশ্চিত করা যায় না।</p>
+      <p class="fine">নোট: ছবি Cloudinary-তে থাকবে, তাই লিংক ছোট হবে। Cloudinary-তে Unsigned Upload Preset তৈরি করতে হবে। নিরাপত্তার জন্য preset-এ allowed formats (jpg, png, webp), সর্বোচ্চ file size এবং নির্দিষ্ট folder সীমাবদ্ধ রাখো। এই static পেজে Cloudinary API secret কখনো বসাবে না। অ্যাডমিন PIN কেবল সাধারণ UI gate, প্রকৃত server-side authentication নয়।</p>
     </section>
     <section id="viewer">
       <div class="slides-shell" id="slides">
@@ -165,7 +173,7 @@ function startMusic(){
  }catch(e){}
 }
 $('soundBtn').addEventListener('click',()=>{musicOn=!musicOn;$('soundLabel').textContent=musicOn?'On':'Off';if(musicOn){startMusic()}else if(audio)audio.suspend()});
-if(data&&Array.isArray(data.messages)&&data.messages.length===4&&data.photo){showViewer()}else{
+if(data&&Array.isArray(data.messages)&&data.messages.length===4&&typeof data.photo==='string'&&/^https:\/\//.test(data.photo)){showViewer()}else{
  $('admin').style.display='block';
  // Lightweight owner gate. This is not server-side authentication.
  const pin=prompt('Admin access PIN:');if(pin!==ADMIN_PIN){$('admin').innerHTML='<div class="kicker">Private Birthday Studio</div><h1>Access restricted 🔒</h1><p class="lead">এই পেজটি শুধু সাইটের মালিকের জন্য।</p>'}
