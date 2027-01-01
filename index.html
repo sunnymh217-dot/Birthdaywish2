@@ -70,7 +70,7 @@ h1,h2{font-family:'Playfair Display','Hind Siliguri',serif}
     <section class="admin" id="admin">
       <div class="kicker">Private Birthday Studio · Sunny</div>
       <h1>একটি সুন্দর সারপ্রাইজ তৈরি করো ✨</h1>
-      <p class="lead">চারটি পেজের জন্য চারটি আলাদা মেসেজ লেখো। শেষ পেজে ছবি যোগ করো। তৈরি হলে ছোট লিংক ও QR Code পাবে।</p>
+      <p class="lead">চারটি পেজের জন্য চারটি আলাদা মেসেজ লেখো। শেষ পেজের ছবির Direct Image URL দাও। তৈরি হলে ছোট লিংক ও QR Code পাবে।</p>
       <form id="builder">
         <div class="field"><label for="m1">Page 01 · প্রথম শুভেচ্ছা</label><textarea id="m1" maxlength="450" required>শুভ জন্মদিন! 🎂
 
@@ -81,10 +81,8 @@ h1,h2{font-family:'Playfair Display','Hind Siliguri',serif}
 
 আপনার আগামী দিনগুলো হোক আরও সুন্দর, আরও সম্ভাবনাময়। জীবনে যা কিছু সত্যিই আপনাকে আনন্দ দেয়, সেগুলো যেন আপনার কাছে আসে। ভুল হলে শিখবেন, সাফল্য এলে বিনয়ী থাকবেন, আর সব পরিস্থিতিতেই নিজের সুন্দর মানুষটিকে ধরে রাখবেন। একজন বন্ধু হিসেবে আপনার সুখ, শান্তি ও সাফল্য কামনা করি। ভালো থাকবেন, হাসিখুশি থাকবেন—আজ, আগামীকাল, সবসময়। 🎉</textarea></div>
         <div class="field"><label for="birthdayName">Birthday person's name (ঐচ্ছিক)</label><input id="birthdayName" type="text" maxlength="40" placeholder="যেমন: Rakib" style="width:100%;background:#080817aa;color:#fff;border:1px solid #ffffff25;border-radius:14px;padding:13px 15px;min-height:48px"></div>
-        <div class="field"><label for="photo">শেষ পেজের ছবি · Birthday Person</label><div class="upload"><input id="photo" type="file" accept="image/jpeg,image/png,image/webp" required><small>JPG / PNG / WebP · ছবিটি Cloudinary-তে আপলোড হবে; উইশ লিংকে শুধু ছবির URL থাকবে।</small><img id="preview" class="preview" alt="ছবির প্রিভিউ"></div></div>
-        <div class="field"><label for="cloudName">Cloudinary Cloud Name</label><input id="cloudName" type="text" autocomplete="off" value="sc1iuc86" placeholder="যেমন: your-cloud-name" style="width:100%;background:#080817aa;color:#fff;border:1px solid #ffffff25;border-radius:14px;padding:13px 15px;min-height:48px" required><small>Cloudinary Dashboard → Product Environment → Cloud name</small></div>
-        <div class="field"><label for="uploadPreset">Unsigned Upload Preset</label><input id="uploadPreset" type="text" autocomplete="off" value="sunny_birthday" placeholder="যেমন: birthday_upload" style="width:100%;background:#080817aa;color:#fff;border:1px solid #ffffff25;border-radius:14px;padding:13px 15px;min-height:48px" required><small>Cloudinary Settings → Upload → Upload presets → Signing Mode: Unsigned</small></div>
-        <button class="primary full" id="generate" type="submit">✦ Upload Photo & Generate Link</button>
+        <div class="field"><label for="photoUrl">শেষ পেজের ছবি · Direct Image URL</label><div class="upload"><input id="photoUrl" type="url" inputmode="url" placeholder="https://example.com/photo.jpg" required style="width:100%;background:#080817aa;color:#fff;border:1px solid #ffffff25;border-radius:14px;padding:13px 15px;min-height:48px"><small>ছবি অন্য কোনো ইমেজ হোস্টে আপলোড করে Direct Image URL পেস্ট করো। লিংকটি নতুন ব্রাউজার ট্যাবে খুললে সরাসরি ছবিটি দেখা যেতে হবে। JPG / PNG / WebP সমর্থিত।</small><img id="preview" class="preview" alt="ছবির প্রিভিউ"></div></div>
+        <button class="primary full" id="generate" type="submit">✦ Preview Photo & Generate Link</button>
         <div class="status" id="status" role="status"></div>
         <div id="generatedBox" class="hidden" style="margin-top:16px;padding:16px;border:1px solid #ff526755;border-radius:18px;background:#ff263f0d">
           <label for="generatedLink" style="display:block;color:#ffe1e4;margin-bottom:7px">Short Surprise Link</label>
@@ -96,7 +94,7 @@ h1,h2{font-family:'Playfair Display','Hind Siliguri',serif}
           <p class="fine" style="text-align:center;margin:8px 0 0">শর্ট লিংকটি এখানে থাকবে। QR কোডটি ডাউনলোড করে শেয়ার করতে পারবে।</p>
         </div>
       </form>
-      <p class="fine">নোট: ছবি Cloudinary-তে থাকবে এবং শেয়ার করার জন্য সরাসরি স্বাভাবিক লিংক তৈরি হবে। Cloudinary-তে Unsigned Upload Preset তৈরি করতে হবে। নিরাপত্তার জন্য preset-এ allowed formats (jpg, png, webp), সর্বোচ্চ file size এবং নির্দিষ্ট folder সীমাবদ্ধ রাখো। এই static পেজে Cloudinary API secret কখনো বসাবে না। অ্যাডমিন PIN কেবল সাধারণ UI gate, প্রকৃত server-side authentication নয়।</p>
+      <p class="fine">নোট: ছবি বাইরের ইমেজ হোস্টে থাকবে; তাই ছবির Direct Image URL স্থায়ী ও সবার জন্য উন্মুক্ত হতে হবে। শুধু ছবির ওয়েবপেজ/গ্যালারি লিংক নয়, সরাসরি image file URL ব্যবহার করো। এই HTML ফাইলটি অনলাইনে (যেমন GitHub Pages) প্রকাশিত থাকতে হবে, যাতে তৈরি হওয়া সারপ্রাইজ লিংক অন্যরাও খুলতে পারে।</p>
     </section>
     <section id="viewer">
       <div class="slides-shell" id="slides">
@@ -151,36 +149,33 @@ $('prev').addEventListener('click',()=>setPage(page-1));
 $('next').addEventListener('click',()=>setPage(page===3?0:page+1));
 let touchX=0;$('slides').addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});
 $('slides').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>55)setPage(page+(dx<0?1:-1))},{passive:true});
-$('photo').addEventListener('change',()=>{const f=$('photo').files[0];if(!f)return;const u=URL.createObjectURL(f);$('preview').src=u;$('preview').style.display='block'});
+$('photoUrl').addEventListener('input',()=>{const url=$('photoUrl').value.trim();const preview=$('preview');if(!url){preview.removeAttribute('src');preview.style.display='none';return}preview.onload=()=>{preview.style.display='block';$('status').textContent='✓ ছবির Preview লোড হয়েছে।'};preview.onerror=()=>{preview.style.display='none';$('status').textContent='ছবি লোড হয়নি। Direct Image URL ঠিক আছে কি না দেখো।'};preview.src=url;});
 $('builder').addEventListener('submit',async e=>{
  e.preventDefault();
- const file=$('photo').files[0],cloudName=$('cloudName').value.trim(),preset=$('uploadPreset').value.trim();
- if(!file){$('status').textContent='শেষ পেজের জন্য একটি ছবি নির্বাচন করো।';return}
- if(!cloudName||!preset){$('status').textContent='Cloudinary Cloud Name এবং Unsigned Upload Preset পূরণ করো।';return}
- if(file.size>10*1024*1024){$('status').textContent='ছবির সাইজ ১০ MB-এর কম হতে হবে।';return}
+ if(location.protocol==='file:'){$('status').textContent='আগে এই HTML ফাইলটি GitHub Pages-এ প্রকাশ করো। মোবাইলের local file থেকে তৈরি লিংক অন্যরা খুলতে পারবে না।';return}
+ const photoUrl=$('photoUrl').value.trim();
+ let parsed;
+ try{parsed=new URL(photoUrl)}catch(_){$('status').textContent='সঠিক Direct Image URL দাও।';return}
+ if(!['http:','https:'].includes(parsed.protocol)){$('status').textContent='ছবির URL অবশ্যই http:// অথবা https:// দিয়ে শুরু হতে হবে।';return}
+ const messages=[1,2,3,4].map(i=>$('m'+i).value.trim());
+ if(messages.some(x=>!x)){$('status').textContent='চারটি পেজের সব মেসেজ পূরণ করো।';return}
+ $('generate').disabled=true;$('status').textContent='১/২ · সারপ্রাইজ লিংক তৈরি হচ্ছে...';
  try{
-  $('status').textContent='১/৩ · ছবি Cloudinary-তে আপলোড হচ্ছে...';
-  const form=new FormData();form.append('file',file);form.append('upload_preset',preset);form.append('folder','birthday-surprises');
-  const upload=await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/upload`,{method:'POST',body:form});
-  const uploaded=await upload.json();
-  if(!upload.ok||!uploaded.secure_url)throw new Error(uploaded.error?.message||'Cloudinary upload failed');
-  const messages=[1,2,3,4].map(i=>$('m'+i).value.trim());
-  if(messages.some(x=>!x)){$('status').textContent='চারটি পেজের সব মেসেজ পূরণ করো।';return}
-  const payload={v:1,messages,photo:uploaded.secure_url,name:''};
+  const payload={v:1,messages,photo:photoUrl,name:$('birthdayName').value.trim()};
   const longLink=location.href.split('#')[0]+'#surprise='+b64encode(JSON.stringify(payload));
-  $('status').textContent='২/৩ · Short link তৈরি হচ্ছে...';
+  $('status').textContent='২/২ · Short link তৈরি হচ্ছে...';
   const shortResponse=await fetch('https://is.gd/create.php?format=simple&url='+encodeURIComponent(longLink));
-  if(!shortResponse.ok)throw new Error('Shortener service response error');
+  if(!shortResponse.ok)throw new Error('Shortener server response error');
   const shortLink=(await shortResponse.text()).trim();
-  if(!/^https?:\/\/is\.gd\/[A-Za-z0-9]+$/.test(shortLink))throw new Error('Short link পাওয়া যায়নি: '+shortLink.slice(0,100));
+  if(!/^https?:\/\/is\.gd\/[A-Za-z0-9]+$/.test(shortLink))throw new Error('Shortener থেকে বৈধ লিংক পাওয়া যায়নি: '+shortLink.slice(0,100));
   $('generatedLink').value=shortLink;$('generatedBox').classList.remove('hidden');
   const qrBox=$('qrBox');qrBox.innerHTML='';
   if(typeof QRCode==='undefined')throw new Error('QR library load হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করো।');
   new QRCode(qrBox,{text:shortLink,width:220,height:220,colorDark:'#090817',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
   try{await navigator.clipboard.writeText(shortLink);$('status').textContent='✓ Short link তৈরি হয়েছে, কপি হয়েছে এবং QR Code প্রস্তুত!'}catch(_){$('status').textContent='✓ Short link ও QR Code তৈরি হয়েছে। Copy বাটনে চাপ দিয়ে লিংক কপি করো।'}
  }catch(err){
-  $('status').textContent='লিংক তৈরি হয়নি: '+(err.message||'Network/API error')+'. ইন্টারনেট সংযোগ ও Cloudinary preset যাচাই করো।';
- }
+  $('status').textContent='Short link তৈরি হয়নি: '+(err.message||'Network/API error')+'. ইমেজ URL ঠিক থাকলেও Shortener-এর CORS/নেটওয়ার্ক বাধা হতে পারে।';
+ }finally{$('generate').disabled=false}
 });
 $('copyLink').addEventListener('click',async()=>{const value=$('generatedLink').value;if(!value)return;try{await navigator.clipboard.writeText(value);$('status').textContent='✓ Short link কপি হয়েছে!'}catch(e){$('generatedLink').focus();$('generatedLink').select();$('status').textContent='লিংকটি সিলেক্ট করা হয়েছে—Copy করো।'}});
 $('downloadQR').addEventListener('click',()=>{const box=$('qrBox');const canvas=box.querySelector('canvas');const img=box.querySelector('img');let url='';if(canvas)url=canvas.toDataURL('image/png');else if(img&&img.src){const c=document.createElement('canvas');c.width=220;c.height=220;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,220,220);x.drawImage(img,0,0,220,220);url=c.toDataURL('image/png')}if(!url){$('status').textContent='QR Code তৈরি হয়নি। আবার Generate করো।';return}const a=document.createElement('a');a.href=url;a.download='birthday-surprise-qr.png';document.body.appendChild(a);a.click();a.remove();});
