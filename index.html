@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090817">
 <title>A Little Birthday Surprise</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
@@ -69,25 +70,33 @@ h1,h2{font-family:'Playfair Display','Hind Siliguri',serif}
     <section class="admin" id="admin">
       <div class="kicker">Private Birthday Studio · Sunny</div>
       <h1>একটি সুন্দর সারপ্রাইজ তৈরি করো ✨</h1>
-      <p class="lead">চারটি পেজের জন্য চারটি আলাদা মেসেজ লেখো। শেষ পেজে জন্মদিনের মানুষের ছবি যোগ করো।</p>
+      <p class="lead">চারটি পেজের জন্য চারটি আলাদা মেসেজ লেখো। শেষ পেজে ছবি যোগ করো। তৈরি হলে ছোট লিংক ও QR Code পাবে।</p>
       <form id="builder">
-        <div class="field"><label for="m1">Page 01 · প্রথম শুভেচ্ছা</label><textarea id="m1" maxlength="450" required placeholder="আজকের দিনটা তোমার জন্য অনেক স্পেশাল..."></textarea></div>
-        <div class="field"><label for="m2">Page 02 · মিষ্টি কিছু কথা</label><textarea id="m2" maxlength="450" required placeholder="তোমার হাসি যেন সবসময় এমনই সুন্দর থাকে..."></textarea></div>
-        <div class="field"><label for="m3">Page 03 · মনের কথা</label><textarea id="m3" maxlength="450" required placeholder="জীবনের প্রতিটি পথে তোমার জন্য রইল..."></textarea></div>
-        <div class="field"><label for="m4">Page 04 · শেষ সারপ্রাইজের মেসেজ</label><textarea id="m4" maxlength="450" required placeholder="আজকের এই দিনটা তোমার মতোই সুন্দর হোক..."></textarea></div>
+        <div class="field"><label for="m1">Page 01 · প্রথম শুভেচ্ছা</label><textarea id="m1" maxlength="450" required>শুভ জন্মদিন! 🎂
+
+আপনার জীবনের নতুন এই বছরটি আনন্দ, সুস্থতা আর সুন্দর মুহূর্তে ভরে উঠুক। প্রতিটি সকাল আপনার জন্য নতুন আশা নিয়ে আসুক, আর প্রতিটি সন্ধ্যা নিয়ে আসুক প্রশান্তি। বন্ধু হিসেবে মন থেকে আপনার জন্য রইল অনেক অনেক শুভকামনা। আজকের দিনটি নিজের মতো করে উপভোগ করুন। 💗</textarea></div>
+        <div class="field"><label for="m2">Page 02 · মিষ্টি কিছু কথা</label><textarea id="m2" maxlength="450" required>জীবনে এমন অনেক ছোট ছোট মুহূর্ত আসুক, যেগুলো মনে পড়লে আপনার মুখে আপনাআপনি হাসি ফুটে ওঠে। আপনার স্বপ্নগুলো ধীরে ধীরে বাস্তব হোক, আর পথচলায় ভালো মানুষ ও সুন্দর অভিজ্ঞতা সঙ্গী হোক। সবসময় নিজের ওপর বিশ্বাস রাখবেন—আপনার ভালো দিনগুলো সামনে অপেক্ষা করছে। 🌷</textarea></div>
+        <div class="field"><label for="m3">Page 03 · মনের কথা</label><textarea id="m3" maxlength="450" required>বন্ধুত্বের জায়গা থেকে একটি কথাই বলতে চাই—আপনার আন্তরিকতা, ভালো মন আর স্বতন্ত্র ব্যক্তিত্ব যেন সবসময় অটুট থাকে। জীবনের ব্যস্ততায় নিজের হাসি, পছন্দ আর ছোট ছোট আনন্দগুলো হারিয়ে ফেলবেন না। কঠিন সময় এলে মনে রাখবেন, প্রতিটি রাতের পরই নতুন সকাল আসে। আপনার জন্য রইল আন্তরিক দোয়া ও শুভকামনা। ✨</textarea></div>
+        <div class="field"><label for="m4">Page 04 · শেষ সারপ্রাইজের মেসেজ</label><textarea id="m4" maxlength="450" required>আবারও শুভ জন্মদিন! 💝
+
+আপনার আগামী দিনগুলো হোক আরও সুন্দর, আরও সম্ভাবনাময়। জীবনে যা কিছু সত্যিই আপনাকে আনন্দ দেয়, সেগুলো যেন আপনার কাছে আসে। ভুল হলে শিখবেন, সাফল্য এলে বিনয়ী থাকবেন, আর সব পরিস্থিতিতেই নিজের সুন্দর মানুষটিকে ধরে রাখবেন। একজন বন্ধু হিসেবে আপনার সুখ, শান্তি ও সাফল্য কামনা করি। ভালো থাকবেন, হাসিখুশি থাকবেন—আজ, আগামীকাল, সবসময়। 🎉</textarea></div>
         <div class="field"><label for="birthdayName">Birthday person's name (ঐচ্ছিক)</label><input id="birthdayName" type="text" maxlength="40" placeholder="যেমন: Rakib" style="width:100%;background:#080817aa;color:#fff;border:1px solid #ffffff25;border-radius:14px;padding:13px 15px;min-height:48px"></div>
         <div class="field"><label for="photo">শেষ পেজের ছবি · Birthday Person</label><div class="upload"><input id="photo" type="file" accept="image/jpeg,image/png,image/webp" required><small>JPG / PNG / WebP · ছবিটি Cloudinary-তে আপলোড হবে; উইশ লিংকে শুধু ছবির URL থাকবে।</small><img id="preview" class="preview" alt="ছবির প্রিভিউ"></div></div>
         <div class="field"><label for="cloudName">Cloudinary Cloud Name</label><input id="cloudName" type="text" autocomplete="off" value="sc1iuc86" placeholder="যেমন: your-cloud-name" style="width:100%;background:#080817aa;color:#fff;border:1px solid #ffffff25;border-radius:14px;padding:13px 15px;min-height:48px" required><small>Cloudinary Dashboard → Product Environment → Cloud name</small></div>
-        <div class="field"><label for="uploadPreset">Unsigned Upload Preset</label><input id="uploadPreset" type="text" autocomplete="off" placeholder="যেমন: birthday_upload" style="width:100%;background:#080817aa;color:#fff;border:1px solid #ffffff25;border-radius:14px;padding:13px 15px;min-height:48px" required><small>Cloudinary Settings → Upload → Upload presets → Signing Mode: Unsigned</small></div>
+        <div class="field"><label for="uploadPreset">Unsigned Upload Preset</label><input id="uploadPreset" type="text" autocomplete="off" value="sunny_birthday" placeholder="যেমন: birthday_upload" style="width:100%;background:#080817aa;color:#fff;border:1px solid #ffffff25;border-radius:14px;padding:13px 15px;min-height:48px" required><small>Cloudinary Settings → Upload → Upload presets → Signing Mode: Unsigned</small></div>
         <button class="primary full" id="generate" type="submit">✦ Upload Photo & Generate Link</button>
         <div class="status" id="status" role="status"></div>
-        <div id="generatedBox" class="hidden" style="margin-top:12px">
-          <label for="generatedLink" style="display:block;color:#ffe1e4;margin-bottom:7px">Your shorter surprise link</label>
+        <div id="generatedBox" class="hidden" style="margin-top:16px;padding:16px;border:1px solid #ff526755;border-radius:18px;background:#ff263f0d">
+          <label for="generatedLink" style="display:block;color:#ffe1e4;margin-bottom:7px">Short Surprise Link</label>
           <input id="generatedLink" readonly style="width:100%;background:#080817;color:#fff;border:1px solid #ffffff25;border-radius:12px;padding:12px">
-          <button class="secondary full" id="copyLink" type="button">Copy Surprise Link</button>
+          <button class="secondary full" id="copyLink" type="button">📋 Copy Short Link</button>
+          <div style="margin:18px auto 8px;text-align:center;color:#ffe1e4;font-weight:600">QR Code · Scan to open</div>
+          <div id="qrBox" style="width:fit-content;max-width:100%;margin:0 auto;padding:12px;background:#fff;border-radius:14px;min-width:180px;min-height:180px;display:grid;place-items:center"></div>
+          <button class="primary full" id="downloadQR" type="button">⬇ Download QR Code (PNG)</button>
+          <p class="fine" style="text-align:center;margin:8px 0 0">শর্ট লিংকটি এখানে থাকবে। QR কোডটি ডাউনলোড করে শেয়ার করতে পারবে।</p>
         </div>
       </form>
-      <p class="fine">নোট: ছবি Cloudinary-তে থাকবে, তাই লিংক ছোট হবে। Cloudinary-তে Unsigned Upload Preset তৈরি করতে হবে। নিরাপত্তার জন্য preset-এ allowed formats (jpg, png, webp), সর্বোচ্চ file size এবং নির্দিষ্ট folder সীমাবদ্ধ রাখো। এই static পেজে Cloudinary API secret কখনো বসাবে না। অ্যাডমিন PIN কেবল সাধারণ UI gate, প্রকৃত server-side authentication নয়।</p>
+      <p class="fine">নোট: ছবি Cloudinary-তে থাকবে এবং শেয়ার করার জন্য সরাসরি স্বাভাবিক লিংক তৈরি হবে। Cloudinary-তে Unsigned Upload Preset তৈরি করতে হবে। নিরাপত্তার জন্য preset-এ allowed formats (jpg, png, webp), সর্বোচ্চ file size এবং নির্দিষ্ট folder সীমাবদ্ধ রাখো। এই static পেজে Cloudinary API secret কখনো বসাবে না। অ্যাডমিন PIN কেবল সাধারণ UI gate, প্রকৃত server-side authentication নয়।</p>
     </section>
     <section id="viewer">
       <div class="slides-shell" id="slides">
@@ -144,24 +153,37 @@ let touchX=0;$('slides').addEventListener('touchstart',e=>{touchX=e.changedTouch
 $('slides').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>55)setPage(page+(dx<0?1:-1))},{passive:true});
 $('photo').addEventListener('change',()=>{const f=$('photo').files[0];if(!f)return;const u=URL.createObjectURL(f);$('preview').src=u;$('preview').style.display='block'});
 $('builder').addEventListener('submit',async e=>{
- e.preventDefault();$('status').textContent='Preparing your surprise...';
- const file=$('photo').files[0];if(!file){$('status').textContent='শেষ পেজের জন্য একটি ছবি নির্বাচন করো।';return}
+ e.preventDefault();
+ const file=$('photo').files[0],cloudName=$('cloudName').value.trim(),preset=$('uploadPreset').value.trim();
+ if(!file){$('status').textContent='শেষ পেজের জন্য একটি ছবি নির্বাচন করো।';return}
+ if(!cloudName||!preset){$('status').textContent='Cloudinary Cloud Name এবং Unsigned Upload Preset পূরণ করো।';return}
+ if(file.size>10*1024*1024){$('status').textContent='ছবির সাইজ ১০ MB-এর কম হতে হবে।';return}
  try{
-  const image=await new Promise((resolve,reject)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{URL.revokeObjectURL(u);resolve(im)};im.onerror=reject;im.src=u});
-  const c=document.createElement('canvas'),max=850,scale=Math.min(1,max/Math.max(image.width,image.height));c.width=Math.round(image.width*scale);c.height=Math.round(image.height*scale);
-  c.getContext('2d').drawImage(image,0,0,c.width,c.height);
-  const photo=c.toDataURL('image/jpeg',.76);
+  $('status').textContent='১/৩ · ছবি Cloudinary-তে আপলোড হচ্ছে...';
+  const form=new FormData();form.append('file',file);form.append('upload_preset',preset);form.append('folder','birthday-surprises');
+  const upload=await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/upload`,{method:'POST',body:form});
+  const uploaded=await upload.json();
+  if(!upload.ok||!uploaded.secure_url)throw new Error(uploaded.error?.message||'Cloudinary upload failed');
   const messages=[1,2,3,4].map(i=>$('m'+i).value.trim());
-  if(messages.some(x=>!x)){ $('status').textContent='চারটি পেজের সব মেসেজ পূরণ করো।';return}
-  const payload={v:1,messages,photo,name:''};
-  const link=location.href.split('#')[0]+'#surprise='+b64encode(JSON.stringify(payload));
-  if(link.length>180000){$('status').textContent='ছবিটি অনেক বড়। ছোট/কম রেজোলিউশনের ছবি দিয়ে আবার চেষ্টা করো।';return}
-  await navigator.clipboard.writeText(link).catch(()=>{});
-  $('status').textContent='✓ Surprise link তৈরি হয়েছে এবং কপি করার চেষ্টা করা হয়েছে।';
-  const box=document.createElement('div');box.style.cssText='margin-top:12px;word-break:break-all;background:#080817;padding:12px;border-radius:12px;font-size:12px;color:#ffe3a1';
-  box.textContent=link;$('status').appendChild(box);
- }catch(err){$('status').textContent='ছবিটি প্রসেস করা যায়নি। অন্য ছবি দিয়ে চেষ্টা করো।'}
+  if(messages.some(x=>!x)){$('status').textContent='চারটি পেজের সব মেসেজ পূরণ করো।';return}
+  const payload={v:1,messages,photo:uploaded.secure_url,name:''};
+  const longLink=location.href.split('#')[0]+'#surprise='+b64encode(JSON.stringify(payload));
+  $('status').textContent='২/৩ · Short link তৈরি হচ্ছে...';
+  const shortResponse=await fetch('https://is.gd/create.php?format=simple&url='+encodeURIComponent(longLink));
+  if(!shortResponse.ok)throw new Error('Shortener service response error');
+  const shortLink=(await shortResponse.text()).trim();
+  if(!/^https?:\/\/is\.gd\/[A-Za-z0-9]+$/.test(shortLink))throw new Error('Short link পাওয়া যায়নি: '+shortLink.slice(0,100));
+  $('generatedLink').value=shortLink;$('generatedBox').classList.remove('hidden');
+  const qrBox=$('qrBox');qrBox.innerHTML='';
+  if(typeof QRCode==='undefined')throw new Error('QR library load হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করো।');
+  new QRCode(qrBox,{text:shortLink,width:220,height:220,colorDark:'#090817',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+  try{await navigator.clipboard.writeText(shortLink);$('status').textContent='✓ Short link তৈরি হয়েছে, কপি হয়েছে এবং QR Code প্রস্তুত!'}catch(_){$('status').textContent='✓ Short link ও QR Code তৈরি হয়েছে। Copy বাটনে চাপ দিয়ে লিংক কপি করো।'}
+ }catch(err){
+  $('status').textContent='লিংক তৈরি হয়নি: '+(err.message||'Network/API error')+'. ইন্টারনেট সংযোগ ও Cloudinary preset যাচাই করো।';
+ }
 });
+$('copyLink').addEventListener('click',async()=>{const value=$('generatedLink').value;if(!value)return;try{await navigator.clipboard.writeText(value);$('status').textContent='✓ Short link কপি হয়েছে!'}catch(e){$('generatedLink').focus();$('generatedLink').select();$('status').textContent='লিংকটি সিলেক্ট করা হয়েছে—Copy করো।'}});
+$('downloadQR').addEventListener('click',()=>{const box=$('qrBox');const canvas=box.querySelector('canvas');const img=box.querySelector('img');let url='';if(canvas)url=canvas.toDataURL('image/png');else if(img&&img.src){const c=document.createElement('canvas');c.width=220;c.height=220;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,220,220);x.drawImage(img,0,0,220,220);url=c.toDataURL('image/png')}if(!url){$('status').textContent='QR Code তৈরি হয়নি। আবার Generate করো।';return}const a=document.createElement('a');a.href=url;a.download='birthday-surprise-qr.png';document.body.appendChild(a);a.click();a.remove();});
 $('openGift').addEventListener('click',()=>{$('cover').classList.add('hidden');startMusic();setPage(0)});
 function startMusic(){
  try{
