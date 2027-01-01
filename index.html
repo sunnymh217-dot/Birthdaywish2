@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090817">
 <title>A Little Birthday Surprise</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
@@ -70,7 +70,7 @@ h1,h2{font-family:'Playfair Display','Hind Siliguri',serif}
     <section class="admin" id="admin">
       <div class="kicker">Private Birthday Studio · Sunny</div>
       <h1>একটি সুন্দর সারপ্রাইজ তৈরি করো ✨</h1>
-      <p class="lead">চারটি পেজের জন্য চারটি আলাদা মেসেজ লেখো। শেষ পেজের ছবির Direct Image URL দাও। তৈরি হলে ছোট লিংক ও QR Code পাবে।</p>
+      <p class="lead">চারটি পেজের জন্য চারটি আলাদা মেসেজ লেখো। শেষ পেজের ছবির Direct Image URL দাও। তৈরি হলে সারপ্রাইজ লিংক তৈরি হয়ে কপি হবে।</p>
       <form id="builder">
         <div class="field"><label for="m1">Page 01 · প্রথম শুভেচ্ছা</label><textarea id="m1" maxlength="450" required>শুভ জন্মদিন! 🎂
 
@@ -82,16 +82,13 @@ h1,h2{font-family:'Playfair Display','Hind Siliguri',serif}
 আপনার আগামী দিনগুলো হোক আরও সুন্দর, আরও সম্ভাবনাময়। জীবনে যা কিছু সত্যিই আপনাকে আনন্দ দেয়, সেগুলো যেন আপনার কাছে আসে। ভুল হলে শিখবেন, সাফল্য এলে বিনয়ী থাকবেন, আর সব পরিস্থিতিতেই নিজের সুন্দর মানুষটিকে ধরে রাখবেন। একজন বন্ধু হিসেবে আপনার সুখ, শান্তি ও সাফল্য কামনা করি। ভালো থাকবেন, হাসিখুশি থাকবেন—আজ, আগামীকাল, সবসময়। 🎉</textarea></div>
         <div class="field"><label for="birthdayName">Birthday person's name (ঐচ্ছিক)</label><input id="birthdayName" type="text" maxlength="40" placeholder="যেমন: Rakib" style="width:100%;background:#080817aa;color:#fff;border:1px solid #ffffff25;border-radius:14px;padding:13px 15px;min-height:48px"></div>
         <div class="field"><label for="photoUrl">শেষ পেজের ছবি · Direct Image URL</label><div class="upload"><input id="photoUrl" type="url" inputmode="url" placeholder="https://example.com/photo.jpg" required style="width:100%;background:#080817aa;color:#fff;border:1px solid #ffffff25;border-radius:14px;padding:13px 15px;min-height:48px"><small>ছবি অন্য কোনো ইমেজ হোস্টে আপলোড করে Direct Image URL পেস্ট করো। লিংকটি নতুন ব্রাউজার ট্যাবে খুললে সরাসরি ছবিটি দেখা যেতে হবে। JPG / PNG / WebP সমর্থিত।</small><img id="preview" class="preview" alt="ছবির প্রিভিউ"></div></div>
-        <button class="primary full" id="generate" type="submit">✦ Preview Photo & Generate Link</button>
+        <button class="primary full" id="generate" type="submit">✦ Generate Surprise Link</button>
         <div class="status" id="status" role="status"></div>
         <div id="generatedBox" class="hidden" style="margin-top:16px;padding:16px;border:1px solid #ff526755;border-radius:18px;background:#ff263f0d">
-          <label for="generatedLink" style="display:block;color:#ffe1e4;margin-bottom:7px">Short Surprise Link</label>
+          <label for="generatedLink" style="display:block;color:#ffe1e4;margin-bottom:7px">Your Surprise Link</label>
           <input id="generatedLink" readonly style="width:100%;background:#080817;color:#fff;border:1px solid #ffffff25;border-radius:12px;padding:12px">
-          <button class="secondary full" id="copyLink" type="button">📋 Copy Short Link</button>
-          <div style="margin:18px auto 8px;text-align:center;color:#ffe1e4;font-weight:600">QR Code · Scan to open</div>
-          <div id="qrBox" style="width:fit-content;max-width:100%;margin:0 auto;padding:12px;background:#fff;border-radius:14px;min-width:180px;min-height:180px;display:grid;place-items:center"></div>
-          <button class="primary full" id="downloadQR" type="button">⬇ Download QR Code (PNG)</button>
-          <p class="fine" style="text-align:center;margin:8px 0 0">শর্ট লিংকটি এখানে থাকবে। QR কোডটি ডাউনলোড করে শেয়ার করতে পারবে।</p>
+          <button class="secondary full" id="copyLink" type="button">📋 Copy Link</button>
+          <p class="fine" style="text-align:center;margin:8px 0 0">তৈরি হওয়া লিংকটি কপি করে শেয়ার করো।</p>
         </div>
       </form>
       <p class="fine">নোট: ছবি বাইরের ইমেজ হোস্টে থাকবে; তাই ছবির Direct Image URL স্থায়ী ও সবার জন্য উন্মুক্ত হতে হবে। শুধু ছবির ওয়েবপেজ/গ্যালারি লিংক নয়, সরাসরি image file URL ব্যবহার করো। এই HTML ফাইলটি অনলাইনে (যেমন GitHub Pages) প্রকাশিত থাকতে হবে, যাতে তৈরি হওয়া সারপ্রাইজ লিংক অন্যরাও খুলতে পারে।</p>
@@ -159,26 +156,17 @@ $('builder').addEventListener('submit',async e=>{
  if(!['http:','https:'].includes(parsed.protocol)){$('status').textContent='ছবির URL অবশ্যই http:// অথবা https:// দিয়ে শুরু হতে হবে।';return}
  const messages=[1,2,3,4].map(i=>$('m'+i).value.trim());
  if(messages.some(x=>!x)){$('status').textContent='চারটি পেজের সব মেসেজ পূরণ করো।';return}
- $('generate').disabled=true;$('status').textContent='১/২ · সারপ্রাইজ লিংক তৈরি হচ্ছে...';
+ $('generate').disabled=true;$('status').textContent='সারপ্রাইজ লিংক তৈরি হচ্ছে...';
  try{
   const payload={v:1,messages,photo:photoUrl,name:$('birthdayName').value.trim()};
-  const longLink=location.href.split('#')[0]+'#surprise='+b64encode(JSON.stringify(payload));
-  $('status').textContent='২/২ · Short link তৈরি হচ্ছে...';
-  const shortResponse=await fetch('https://is.gd/create.php?format=simple&url='+encodeURIComponent(longLink));
-  if(!shortResponse.ok)throw new Error('Shortener server response error');
-  const shortLink=(await shortResponse.text()).trim();
-  if(!/^https?:\/\/is\.gd\/[A-Za-z0-9]+$/.test(shortLink))throw new Error('Shortener থেকে বৈধ লিংক পাওয়া যায়নি: '+shortLink.slice(0,100));
-  $('generatedLink').value=shortLink;$('generatedBox').classList.remove('hidden');
-  const qrBox=$('qrBox');qrBox.innerHTML='';
-  if(typeof QRCode==='undefined')throw new Error('QR library load হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করো।');
-  new QRCode(qrBox,{text:shortLink,width:220,height:220,colorDark:'#090817',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
-  try{await navigator.clipboard.writeText(shortLink);$('status').textContent='✓ Short link তৈরি হয়েছে, কপি হয়েছে এবং QR Code প্রস্তুত!'}catch(_){$('status').textContent='✓ Short link ও QR Code তৈরি হয়েছে। Copy বাটনে চাপ দিয়ে লিংক কপি করো।'}
- }catch(err){
-  $('status').textContent='Short link তৈরি হয়নি: '+(err.message||'Network/API error')+'. ইমেজ URL ঠিক থাকলেও Shortener-এর CORS/নেটওয়ার্ক বাধা হতে পারে।';
- }finally{$('generate').disabled=false}
+  const link=location.href.split('#')[0]+'#surprise='+b64encode(JSON.stringify(payload));
+  $('generatedLink').value=link;$('generatedBox').classList.remove('hidden');
+  try{await navigator.clipboard.writeText(link);$('status').textContent='✓ লিংক তৈরি হয়েছে এবং কপি হয়েছে!'}
+  catch(_){$('generatedLink').focus();$('generatedLink').select();$('status').textContent='✓ লিংক তৈরি হয়েছে। স্বয়ংক্রিয় কপি হয়নি—Copy Link চাপো।'}
+ }catch(err){$('status').textContent='লিংক তৈরি করা যায়নি: '+(err.message||'Unknown error')}
+ finally{$('generate').disabled=false}
 });
 $('copyLink').addEventListener('click',async()=>{const value=$('generatedLink').value;if(!value)return;try{await navigator.clipboard.writeText(value);$('status').textContent='✓ Short link কপি হয়েছে!'}catch(e){$('generatedLink').focus();$('generatedLink').select();$('status').textContent='লিংকটি সিলেক্ট করা হয়েছে—Copy করো।'}});
-$('downloadQR').addEventListener('click',()=>{const box=$('qrBox');const canvas=box.querySelector('canvas');const img=box.querySelector('img');let url='';if(canvas)url=canvas.toDataURL('image/png');else if(img&&img.src){const c=document.createElement('canvas');c.width=220;c.height=220;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,220,220);x.drawImage(img,0,0,220,220);url=c.toDataURL('image/png')}if(!url){$('status').textContent='QR Code তৈরি হয়নি। আবার Generate করো।';return}const a=document.createElement('a');a.href=url;a.download='birthday-surprise-qr.png';document.body.appendChild(a);a.click();a.remove();});
 $('openGift').addEventListener('click',()=>{$('cover').classList.add('hidden');startMusic();setPage(0)});
 function startMusic(){
  try{
